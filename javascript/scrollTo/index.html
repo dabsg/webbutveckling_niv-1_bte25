@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            height: 1500px;
+            width: 100vw;
+            background-color: pink;
+
+        }
+
+        a{
+            background-color: green;
+            padding: 20px;
+            border:2px solid;
+            border-radius: 10px;
+            color: black;
+            text-decoration: none;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-size: 30px;
+            margin-right: 20px;
+             color: white;
+  text-shadow: 5px 1px 2px black, 0 0 25px blue, 0 0 5px darkblue;
+        }
+
+    </style>
+</head>
+<body>
+    
+
+    <br>
+    <a href="#kontakta">  kontakta </a>
+     <a href="" id="kontaktaButton">  kontakta </a>
+<br><br> <br> <br>
+
+    <div id="info">här finns det massa info </div>
+    <br>
+    <div id="kontakta">kontakta daniel</div>
+
+
+    <script>
+
+        let scrollToBtn = document.getElementById('kontaktaButton');
+        let scrollToEl = document.getElementById('kontakta');
+
+        scrollToBtn.addEventListener('click', () => {
+            event.preventDefault();
+        scrollToEl.scrollIntoView({
+            behavior: 'smooth',
+        });
+        });
+
+
+    </script>
+
+</body>
+</html>
