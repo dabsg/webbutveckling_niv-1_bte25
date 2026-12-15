@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+
+body{
+    background-color: #dadada;
+    overflow: hidden;
+    margin: 0px;
+}
+#canvas{
+    position: absolute;
+
+}
+
+
+
+</style>
+
+</head>
+<body>
+    
+    <canvas id="canvas">    </canvas>
+
+
+
+<script>
+
+let x=200;
+let y=200;
+let r=40;
+
+let h=window.innerHeight;
+let w=window.innerWidth;
+let canvas = document.getElementById("canvas");
+let ctx=canvas.getContext("2d");
+canvas.height=h;
+canvas.width=w;
+ctx.fillStyle="rgba(255,255,255,0.8)";
+
+function update(){
+    
+    
+    y++;
+    ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fill();
+    console.log("update");
+}
+
+
+setInterval(update, 50);
+
+</script>
+
+
+</body>
+</html>
