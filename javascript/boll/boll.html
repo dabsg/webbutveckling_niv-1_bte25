@@ -16,8 +16,6 @@ body{
 
 }
 
-
-
 </style>
 
 </head>
@@ -25,13 +23,15 @@ body{
     
     <canvas id="canvas">    </canvas>
 
-
-
 <script>
 
 let x=200;
 let y=200;
-let r=40;
+let r=10;
+let xv=0;
+let yv=1;
+let g=0.01;
+let vinkel=0;
 
 let h=window.innerHeight;
 let w=window.innerWidth;
@@ -40,16 +40,38 @@ let ctx=canvas.getContext("2d");
 canvas.height=h;
 canvas.width=w;
 ctx.fillStyle="rgba(255,255,255,0.8)";
+console.log(h);
 
 function update(){
     
+    vinkel++;
+
+    x=x+ Math.cos(vinkel*(Math.PI/180))*3;
+
+    console.log(Math.cos(vinkel*(Math.PI/180)));
     
-    y++;
+    
+    yv=yv+g;
+    y=y+yv;
+    x=x+xv;
+    if( y > h){
+
+        yv=yv*-1;
+    }
+    paint();
+
+
+}
+
+function paint(){
+    ctx.clearRect(0,0,w,h);
+    ctx.beginPath();
     ctx.arc(x,y,r,0,Math.PI*2);
     ctx.fill();
     console.log("update");
-}
 
+
+}
 
 setInterval(update, 50);
 
